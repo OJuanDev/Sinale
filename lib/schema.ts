@@ -1,0 +1,22 @@
+export const schema = `
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE NOT NULL,
+  password TEXT NOT NULL, recovery TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS sessions (
+  digest TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  expires INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS completions (
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, lesson TEXT NOT NULL,
+  completed_at TEXT NOT NULL, confidence REAL,
+  PRIMARY KEY(user_id, lesson)
+);
+CREATE TABLE IF NOT EXISTS activity (
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, day TEXT NOT NULL,
+  PRIMARY KEY(user_id, day)
+);
+CREATE TABLE IF NOT EXISTS auth_limits (
+  bucket TEXT PRIMARY KEY, count INTEGER NOT NULL, expires INTEGER NOT NULL
+);
+`;

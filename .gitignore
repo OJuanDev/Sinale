@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.env*
+!.env.example
+data/
+*.tsbuildinfo
+ml-pipeline/datasets/
+public/models/*/
+!public/models/alfabeto/
